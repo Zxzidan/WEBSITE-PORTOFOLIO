@@ -1,0 +1,118 @@
+/* ── Skills Section ─────────────────────────────────────── */
+.skills { background: var(--color-cream-canvas); }
+
+.skills__groups { margin-bottom: var(--spacing-48); }
+
+/* ── Skill Group Card ────────────────────────────────────── */
+.skills__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+}
+
+.skills__group-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-14);
+  padding-bottom: var(--spacing-16);
+  border-bottom: 1px solid var(--color-mist-gray);
+}
+
+.skills__group-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(250, 93, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.skills__group-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-ink-black);
+  letter-spacing: 0.01em;
+}
+
+.skills__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skills__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--color-warm-stone);
+  letter-spacing: 0.015em;
+}
+
+.skills__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-harvest-flame);
+  flex-shrink: 0;
+}
+
+/* ── Certifications ──────────────────────────────────────── */
+.skills__certs {
+  background: var(--color-paper-white);
+  border-radius: var(--radius-cards);
+  padding: var(--spacing-40) var(--spacing-32);
+  box-shadow: var(--shadow-card);
+}
+
+.skills__certs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-16);
+}
+
+.skills__cert-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-14);
+  padding: var(--spacing-16) var(--spacing-20);
+  background: var(--color-cream-canvas);
+  border-radius: 14px;
+  border: 1px solid var(--color-parchment-shadow);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.skills__cert-card:hover {
+  border-color: rgba(250, 93, 0, 0.3);
+  box-shadow: 0 4px 16px rgba(250, 166, 0, 0.12);
+}
+
+.skills__cert-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(250, 93, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.skills__cert-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink-black);
+  margin-bottom: 2px;
+}
+
+.skills__cert-issuer {
+  font-size: 12px;
+  color: var(--color-driftwood);
+}
+
+@media (max-width: 640px) {
+  .skills__certs-grid { grid-template-columns: 1fr; }
+  .skills__certs { padding: var(--spacing-24); }
+}

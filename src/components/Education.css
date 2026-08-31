@@ -1,0 +1,95 @@
+/* ── Education Section ──────────────────────────────────── */
+.education { background: var(--color-paper-white); }
+
+.education__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-24);
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ── Card ────────────────────────────────────────────────── */
+.education__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+  padding: var(--spacing-32);
+}
+
+.education__card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-8);
+}
+
+.education__icon-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgba(250, 93, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.education__emoji {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.education__period {
+  font-size: 13px;
+  color: var(--color-driftwood);
+  font-weight: 500;
+  text-align: right;
+  margin-top: 4px;
+}
+
+.education__degree {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-ink-black);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.education__school {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-harvest-flame);
+}
+
+.education__location {
+  font-size: 13px;
+  color: var(--color-driftwood);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.education__divider {
+  height: 1px;
+  background: var(--color-mist-gray);
+  margin: var(--spacing-8) 0;
+}
+
+.education__focus-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-driftwood);
+  margin-bottom: 8px;
+}
+
+.education__focus-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (max-width: 640px) {
+  .education__grid { grid-template-columns: 1fr; }
+}

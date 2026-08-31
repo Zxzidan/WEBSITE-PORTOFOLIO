@@ -1,0 +1,151 @@
+/* ── Experience Section ─────────────────────────────────── */
+.experience { background: var(--color-cream-canvas); }
+
+/* ── Timeline ────────────────────────────────────────────── */
+.experience__timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.experience__item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: var(--spacing-24);
+  margin-bottom: var(--spacing-32);
+}
+
+.experience__item:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Track ───────────────────────────────────────────────── */
+.experience__timeline-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 28px;
+}
+
+.experience__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-bone);
+  border: 2px solid var(--color-paper-white);
+  box-shadow: 0 0 0 2px var(--color-bone);
+  flex-shrink: 0;
+  z-index: 1;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.experience__dot--current {
+  background: var(--color-harvest-flame);
+  box-shadow: 0 0 0 3px rgba(250, 93, 0, 0.25);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(250, 93, 0, 0.25); }
+  50% { box-shadow: 0 0 0 6px rgba(250, 93, 0, 0.10); }
+}
+
+.experience__line {
+  width: 2px;
+  flex: 1;
+  background: linear-gradient(to bottom, var(--color-bone), transparent);
+  min-height: 32px;
+  margin-top: 6px;
+}
+
+/* ── Content Card ────────────────────────────────────────── */
+.experience__content {
+  background: var(--color-paper-white);
+  padding: var(--spacing-32);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.experience__header { display: flex; justify-content: space-between; align-items: flex-start; }
+
+.experience__header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.experience__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-10);
+}
+
+.experience__period {
+  font-size: 13px;
+  color: var(--color-driftwood);
+  font-weight: 500;
+}
+
+.experience__role {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-ink-black);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.experience__company {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-harvest-flame);
+}
+
+.experience__location {
+  font-size: 13px;
+  color: var(--color-driftwood);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.experience__desc {
+  font-size: 14px;
+  color: var(--color-warm-stone);
+  line-height: 1.7;
+}
+
+/* ── Highlights ──────────────────────────────────────────── */
+.experience__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: var(--spacing-8);
+  border-top: 1px solid var(--color-mist-gray);
+}
+
+.experience__highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--color-ironwood);
+  line-height: 1.5;
+}
+
+.experience__highlight-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-harvest-flame);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .experience__item { grid-template-columns: 28px 1fr; gap: var(--spacing-16); }
+  .experience__content { padding: var(--spacing-20); }
+  .experience__timeline-track { padding-top: 24px; }
+}

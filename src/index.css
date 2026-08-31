@@ -1,0 +1,272 @@
+/* ============================================================
+   DESIGN SYSTEM — Getharvest Style Reference
+   Golden hour workbench: warm cream canvas, white floating
+   cards, and one vivid orange flame.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap');
+
+/* ── Reset ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+button { cursor: pointer; border: none; background: none; font: inherit; }
+input, textarea { font: inherit; }
+
+/* ── Design Tokens ──────────────────────────────────────── */
+:root {
+  /* Colors */
+  --color-harvest-flame: #fa5d00;
+  --color-marigold-glow: #fee3b5;
+  --color-parchment-shadow: #e3d6c5;
+  --color-ink-black: #1d1e1c;
+  --color-paper-white: #ffffff;
+  --color-cream-canvas: #fff8f1;
+  --color-mist-gray: #d9d9d9;
+  --color-warm-stone: #615f5c;
+  --color-driftwood: #8e8b87;
+  --color-ironwood: #4a4a47;
+  --color-ash: #777571;
+  --color-bone: #c0bbb6;
+  --color-smoke: #a5a19c;
+  --color-graphite: #999999;
+
+  /* Fonts */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+
+  /* Type Scale */
+  --text-caption: 13px;
+  --text-subheading: 18px;
+  --text-heading-sm: 20px;
+  --text-heading: 24px;
+  --text-heading-lg: 28px;
+  --text-display: 48px;
+  --text-display-lg: 72px;
+
+  /* Spacing */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-14: 14px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-64: 64px;
+  --spacing-80: 80px;
+  --spacing-100: 100px;
+
+  /* Border Radius */
+  --radius-tags: 999px;
+  --radius-cards: 20px;
+  --radius-images: 16px;
+  --radius-inputs: 16px;
+  --radius-buttons: 16px;
+
+  /* Shadows */
+  --shadow-sm: rgba(0, 0, 0, 0.2) 0px 1px 4px 0px;
+  --shadow-lg: rgba(250, 166, 0, 0.25) 6px 4px 24px 0px;
+  --shadow-card: rgba(0, 0, 0, 0.08) 0px 4px 24px 0px;
+
+  /* Layout */
+  --page-max-width: 1200px;
+}
+
+/* ── Base ────────────────────────────────────────────────── */
+html, body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--color-ink-black);
+  background-color: var(--color-cream-canvas);
+  letter-spacing: 0.015em;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Layout ─────────────────────────────────────────────── */
+.container {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-24);
+}
+
+.section {
+  padding: var(--spacing-80) 0;
+}
+
+.section--alt {
+  background: var(--color-paper-white);
+}
+
+/* ── Typography ─────────────────────────────────────────── */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-harvest-flame);
+  margin-bottom: var(--spacing-16);
+}
+
+.section-title {
+  font-family: var(--font-sans);
+  font-size: clamp(28px, 4vw, var(--text-display));
+  font-weight: 600;
+  color: var(--color-ink-black);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.section-subtitle {
+  font-size: 17px;
+  color: var(--color-warm-stone);
+  line-height: 1.6;
+  max-width: 600px;
+  margin: var(--spacing-16) auto 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--spacing-56);
+}
+
+/* ── Primary Button ─────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  background: var(--color-harvest-flame);
+  color: var(--color-paper-white);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  padding: 12px 28px;
+  border-radius: var(--radius-buttons);
+  box-shadow: var(--shadow-sm);
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover {
+  background: #e05200;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(250,93,0,0.35);
+}
+.btn-primary:active { transform: translateY(0); }
+
+/* ── Ghost Button ────────────────────────────────────────── */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  color: var(--color-ink-black);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  padding: 12px 24px;
+  border-radius: var(--radius-buttons);
+  border: 1.5px solid var(--color-bone);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.btn-ghost:hover {
+  border-color: var(--color-harvest-flame);
+  color: var(--color-harvest-flame);
+  background: rgba(250,93,0,0.04);
+}
+
+/* ── Ghost Link ──────────────────────────────────────────── */
+.link-flame {
+  color: var(--color-harvest-flame);
+  font-weight: 500;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: gap 0.2s, opacity 0.2s;
+}
+.link-flame:hover { gap: 8px; opacity: 0.85; }
+
+/* ── Feature Card ────────────────────────────────────────── */
+.card {
+  background: var(--color-paper-white);
+  border-radius: var(--radius-cards);
+  padding: var(--spacing-32);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card--cream {
+  background: var(--color-cream-canvas);
+  border: 1px solid var(--color-parchment-shadow);
+}
+
+/* ── Tag / Badge ─────────────────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-tags);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.tag--flame {
+  background: rgba(250,93,0,0.10);
+  color: var(--color-harvest-flame);
+}
+.tag--neutral {
+  background: var(--color-cream-canvas);
+  color: var(--color-warm-stone);
+  border: 1px solid var(--color-bone);
+}
+
+/* ── Divider ─────────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--color-mist-gray);
+  margin: 0;
+}
+
+/* ── Grid Layouts ────────────────────────────────────────── */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-24);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-32);
+}
+
+@media (max-width: 900px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .container { padding: 0 var(--spacing-16); }
+  .section { padding: var(--spacing-56) 0; }
+}
+
+/* ── Scroll Reveal Animation ────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

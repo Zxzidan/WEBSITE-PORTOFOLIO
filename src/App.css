@@ -1,0 +1,35 @@
+/* ── App-level styles ────────────────────────────────────── */
+
+/* Accessibility: skip link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: var(--spacing-16);
+  background: var(--color-harvest-flame);
+  color: var(--color-paper-white);
+  padding: 8px 16px;
+  border-radius: 0 0 8px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 9999;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 0; }
+
+/* Smooth section transitions */
+section { transition: background-color 0.3s ease; }
+
+/* Selection styling */
+::selection {
+  background: rgba(250, 93, 0, 0.18);
+  color: var(--color-ink-black);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-cream-canvas); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-bone);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-warm-stone); }

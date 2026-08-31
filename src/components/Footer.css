@@ -1,0 +1,84 @@
+/* ── Footer ─────────────────────────────────────────────── */
+.footer {
+  background: var(--color-ink-black);
+  padding: var(--spacing-40) 0;
+  border-top: 1px solid rgba(255, 248, 241, 0.08);
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-24);
+  text-align: center;
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer__logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--color-harvest-flame);
+  color: var(--color-paper-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.footer__logo-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-paper-white);
+}
+
+.footer__tagline {
+  font-size: 13px;
+  color: var(--color-smoke);
+}
+
+.footer__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer__link {
+  font-size: 14px;
+  color: var(--color-driftwood);
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+  text-decoration: none;
+}
+
+.footer__link:hover {
+  color: var(--color-paper-white);
+  background: rgba(255,255,255,0.06);
+}
+
+.footer__copy {
+  font-size: 13px;
+  color: var(--color-smoke);
+  line-height: 1.6;
+}
+
+.footer__copy-subtle {
+  color: var(--color-ash);
+}
