@@ -1,3 +1,5 @@
+import logoBhy from '../assets/logo_bhy_clean.png'
+import logoUpn from '../assets/logo_upn_clean.png'
 import './Education.css'
 
 const EDUCATION = [
@@ -9,7 +11,8 @@ const EDUCATION = [
     period: 'Agustus 2024 — Sekarang',
     current: true,
     focus: ['Software Development', 'Artificial Intelligence', 'Cybersecurity', 'Mobile Development', 'Web Engineering'],
-    icon: '🎓'
+    logo: logoUpn,
+    alt: 'Logo UPN Veteran Jawa Timur'
   },
   {
     id: 'sma',
@@ -19,7 +22,8 @@ const EDUCATION = [
     period: '2021 — 2024',
     current: false,
     focus: ['Matematika', 'Fisika', 'Kimia', 'Biologi', 'Ilmu Pengetahuan Alam'],
-    icon: '🏫'
+    logo: logoBhy,
+    alt: 'Logo SMA Kemala Bhayangkari 1 Surabaya'
   }
 ]
 
@@ -40,7 +44,11 @@ export default function Education() {
             <div key={edu.id} className="education__card card">
               <div className="education__card-top">
                 <div className="education__icon-wrap">
-                  <span className="education__emoji" role="img" aria-label="education">{edu.icon}</span>
+                  {edu.logo ? (
+                    <img src={edu.logo} alt={edu.alt} className="education__logo" />
+                  ) : (
+                    <span className="education__emoji" role="img" aria-label="education">{edu.icon}</span>
+                  )}
                 </div>
                 <div>
                   {edu.current && <span className="tag tag--flame" style={{ marginBottom: '8px', display: 'inline-flex' }}>Currently Enrolled</span>}

@@ -6,7 +6,7 @@
   top: -40px;
   left: var(--spacing-16);
   background: var(--color-harvest-flame);
-  color: var(--color-paper-white);
+  color: #ffffff;
   padding: 8px 16px;
   border-radius: 0 0 8px 8px;
   font-size: 14px;

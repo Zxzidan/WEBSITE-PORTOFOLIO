@@ -12,9 +12,10 @@
 
 .navbar--scrolled {
   border-color: var(--color-parchment-shadow);
-  box-shadow: 0 2px 24px rgba(250, 166, 0, 0.12);
-  background: rgba(255, 248, 241, 0.96);
-  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .navbar__inner {
@@ -39,7 +40,7 @@
   height: 36px;
   border-radius: 10px;
   background: var(--color-harvest-flame);
-  color: var(--color-paper-white);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -47,6 +48,7 @@
   font-weight: 700;
   letter-spacing: 0.05em;
   flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(250, 93, 0, 0.3);
 }
 
 .navbar__logo-name {
@@ -54,6 +56,7 @@
   font-weight: 600;
   color: var(--color-ink-black);
   letter-spacing: 0.01em;
+  transition: color 0.3s;
 }
 
 /* Desktop links */
@@ -79,12 +82,13 @@
 .navbar__link:hover,
 .navbar__link--active {
   color: var(--color-ink-black);
-  background: rgba(0, 0, 0, 0.05);
+  background: rgba(250, 93, 0, 0.06);
 }
 
 .navbar__link--active {
   color: var(--color-harvest-flame);
-  background: rgba(250, 93, 0, 0.07);
+  background: rgba(250, 93, 0, 0.1);
+  font-weight: 600;
 }
 
 /* CTA */
@@ -99,11 +103,14 @@
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 36px;
-  height: 36px;
-  padding: 4px;
-  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid var(--color-parchment-shadow);
+  background: var(--card-bg-glass);
   flex-shrink: 0;
+  cursor: pointer;
 }
 
 .navbar__hamburger span {
@@ -121,7 +128,9 @@
 
 /* Mobile Drawer */
 .navbar__mobile-drawer {
-  background: var(--color-cream-canvas);
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--color-parchment-shadow);
   padding: var(--spacing-16) var(--spacing-24) var(--spacing-24);
 }
@@ -129,7 +138,7 @@
 .navbar__mobile-drawer ul {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4);
+  gap: var(--spacing-8);
 }
 
 .navbar__mobile-link {
@@ -139,12 +148,15 @@
   font-weight: 500;
   color: var(--color-ink-black);
   border-radius: 12px;
-  transition: background 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 
-.navbar__mobile-link:hover { background: rgba(0,0,0,0.05); }
+.navbar__mobile-link:hover {
+  background: rgba(250, 93, 0, 0.08);
+  color: var(--color-harvest-flame);
+}
 
-@media (max-width: 768px) {
+@media (max-width: 860px) {
   .navbar__nav,
   .navbar__cta { display: none; }
   .navbar__hamburger { display: flex; }

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import Navbar from './components/Navbar'
+import SpaceBackground from './components/SpaceBackground'
 import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
@@ -11,6 +12,11 @@ import Footer from './components/Footer'
 import './App.css'
 
 function App() {
+  // Ensure dark mode attribute is always present
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', 'dark')
+  }, [])
+
   // Scroll reveal — observe all .reveal elements
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -34,8 +40,10 @@ function App() {
   return (
     <>
       <a href="#hero" className="skip-link">Skip to main content</a>
+      {/* Permanent Cosmic Space Starfield & Comets */}
+      <SpaceBackground theme="dark" />
       <Navbar />
-      <main id="main-content">
+      <main id="main-content" style={{ position: 'relative', zIndex: 1 }}>
         <Hero />
         <About />
         <Skills />
@@ -50,3 +58,4 @@ function App() {
 }
 
 export default App
+

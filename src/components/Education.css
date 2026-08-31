@@ -1,5 +1,5 @@
 /* ── Education Section ──────────────────────────────────── */
-.education { background: var(--color-paper-white); }
+.education { background: transparent; }
 
 .education__grid {
   display: grid;
@@ -21,17 +21,37 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: var(--spacing-8);
+  margin-bottom: var(--spacing-14);
 }
 
 .education__icon-wrap {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  background: rgba(250, 93, 0, 0.08);
+  width: 84px;
+  height: 84px;
+  border-radius: 20px;
+  background: var(--card-bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: var(--card-border);
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 8px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+  flex-shrink: 0;
+}
+
+.education__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.18));
+  transition: transform 0.3s ease;
+}
+
+.education__card:hover .education__logo {
+  transform: scale(1.08);
 }
 
 .education__emoji {

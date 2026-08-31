@@ -15,23 +15,29 @@ ul, ol { list-style: none; }
 button { cursor: pointer; border: none; background: none; font: inherit; }
 input, textarea { font: inherit; }
 
-/* ── Design Tokens ──────────────────────────────────────── */
+/* ── Design Tokens (Permanent Deep Space Theme) ─────────── */
 :root {
-  /* Colors */
-  --color-harvest-flame: #fa5d00;
-  --color-marigold-glow: #fee3b5;
-  --color-parchment-shadow: #e3d6c5;
-  --color-ink-black: #1d1e1c;
-  --color-paper-white: #ffffff;
-  --color-cream-canvas: #fff8f1;
-  --color-mist-gray: #d9d9d9;
-  --color-warm-stone: #615f5c;
-  --color-driftwood: #8e8b87;
-  --color-ironwood: #4a4a47;
-  --color-ash: #777571;
-  --color-bone: #c0bbb6;
-  --color-smoke: #a5a19c;
-  --color-graphite: #999999;
+  /* Colors - High Visibility Cosmic Obsidian & Radiant Flame */
+  --color-harvest-flame: #ff7728;
+  --color-marigold-glow: rgba(255, 119, 40, 0.25);
+  --color-parchment-shadow: rgba(255, 255, 255, 0.12);
+  --color-ink-black: #f8fafc;       /* 98% brightness - Headings & Primary Titles */
+  --color-paper-white: #11151f;     /* Card surface */
+  --color-cream-canvas: #07090e;    /* Deep background */
+  --color-mist-gray: #242c3d;
+  --color-warm-stone: #d4d4d8;      /* 83% brightness - Body Text, Paragraphs, Subtitles */
+  --color-driftwood: #a1a1aa;       /* 63% brightness - Metadata, dates, locations, tags */
+  --color-ironwood: #f1f5f9;        /* 96% brightness - Highlighted items, bullets */
+  --color-ash: #cbd5e1;             /* 80% brightness */
+  --color-bone: #333d52;
+  --color-smoke: #94a3b8;
+  --color-graphite: #cbd5e1;
+
+  /* Card & border tokens */
+  --card-border: 1px solid rgba(255, 255, 255, 0.12);
+  --card-bg-glass: rgba(17, 21, 31, 0.88);
+  --nav-bg: rgba(7, 9, 14, 0.90);
+  --space-opacity: 0.95;
 
   /* Fonts */
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -70,9 +76,9 @@ input, textarea { font: inherit; }
   --radius-buttons: 16px;
 
   /* Shadows */
-  --shadow-sm: rgba(0, 0, 0, 0.2) 0px 1px 4px 0px;
-  --shadow-lg: rgba(250, 166, 0, 0.25) 6px 4px 24px 0px;
-  --shadow-card: rgba(0, 0, 0, 0.08) 0px 4px 24px 0px;
+  --shadow-sm: rgba(0, 0, 0, 0.5) 0px 2px 10px 0px;
+  --shadow-lg: rgba(255, 119, 40, 0.28) 0px 14px 44px 0px, 0 4px 16px rgba(0, 0, 0, 0.6);
+  --shadow-card: rgba(0, 0, 0, 0.5) 0px 8px 30px 0px;
 
   /* Layout */
   --page-max-width: 1200px;
@@ -87,6 +93,7 @@ html, body {
   letter-spacing: 0.015em;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 /* ── Layout ─────────────────────────────────────────────── */
@@ -143,7 +150,7 @@ html, body {
   align-items: center;
   gap: var(--spacing-8);
   background: var(--color-harvest-flame);
-  color: var(--color-paper-white);
+  color: #ffffff;
   font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 600;
@@ -194,15 +201,19 @@ html, body {
 
 /* ── Feature Card ────────────────────────────────────────── */
 .card {
-  background: var(--color-paper-white);
+  background: var(--card-bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: var(--card-border);
   border-radius: var(--radius-cards);
   padding: var(--spacing-32);
   box-shadow: var(--shadow-card);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease, border-color 0.3s ease;
 }
 .card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
+  border-color: rgba(250, 93, 0, 0.28);
 }
 
 .card--cream {
@@ -226,8 +237,8 @@ html, body {
   color: var(--color-harvest-flame);
 }
 .tag--neutral {
-  background: var(--color-cream-canvas);
-  color: var(--color-warm-stone);
+  background: var(--card-bg-glass);
+  color: var(--color-ink-black);
   border: 1px solid var(--color-bone);
 }
 

@@ -1,5 +1,5 @@
 /* ── Experience Section ─────────────────────────────────── */
-.experience { background: var(--color-cream-canvas); }
+.experience { background: transparent; }
 
 /* ── Timeline ────────────────────────────────────────────── */
 .experience__timeline {
@@ -62,7 +62,10 @@
 
 /* ── Content Card ────────────────────────────────────────── */
 .experience__content {
-  background: var(--color-paper-white);
+  background: var(--card-bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: var(--card-border);
   padding: var(--spacing-32);
   display: flex;
   flex-direction: column;

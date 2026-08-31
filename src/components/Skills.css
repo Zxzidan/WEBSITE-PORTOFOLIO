@@ -1,5 +1,5 @@
 /* ── Skills Section ─────────────────────────────────────── */
-.skills { background: var(--color-cream-canvas); }
+.skills { background: transparent; }
 
 .skills__groups { margin-bottom: var(--spacing-48); }
 
@@ -61,7 +61,10 @@
 
 /* ── Certifications ──────────────────────────────────────── */
 .skills__certs {
-  background: var(--color-paper-white);
+  background: var(--card-bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: var(--card-border);
   border-radius: var(--radius-cards);
   padding: var(--spacing-40) var(--spacing-32);
   box-shadow: var(--shadow-card);
@@ -78,15 +81,17 @@
   align-items: center;
   gap: var(--spacing-14);
   padding: var(--spacing-16) var(--spacing-20);
-  background: var(--color-cream-canvas);
+  background: var(--card-bg-glass);
+  backdrop-filter: blur(8px);
   border-radius: 14px;
-  border: 1px solid var(--color-parchment-shadow);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  border: var(--card-border);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
 .skills__cert-card:hover {
-  border-color: rgba(250, 93, 0, 0.3);
-  box-shadow: 0 4px 16px rgba(250, 166, 0, 0.12);
+  border-color: rgba(250, 93, 0, 0.35);
+  box-shadow: 0 4px 16px rgba(250, 93, 0, 0.15);
+  transform: translateY(-2px);
 }
 
 .skills__cert-icon {

@@ -1,8 +1,12 @@
 /* ── Footer ─────────────────────────────────────────────── */
 .footer {
-  background: var(--color-ink-black);
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   padding: var(--spacing-40) 0;
-  border-top: 1px solid rgba(255, 248, 241, 0.08);
+  border-top: var(--card-border);
+  position: relative;
+  z-index: 1;
 }
 
 .footer__inner {
@@ -31,7 +35,7 @@
   height: 32px;
   border-radius: 8px;
   background: var(--color-harvest-flame);
-  color: var(--color-paper-white);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -43,12 +47,12 @@
 .footer__logo-name {
   font-size: 15px;
   font-weight: 600;
-  color: var(--color-paper-white);
+  color: var(--color-ink-black);
 }
 
 .footer__tagline {
   font-size: 13px;
-  color: var(--color-smoke);
+  color: var(--color-warm-stone);
 }
 
 .footer__nav {
@@ -69,13 +73,13 @@
 }
 
 .footer__link:hover {
-  color: var(--color-paper-white);
-  background: rgba(255,255,255,0.06);
+  color: var(--color-harvest-flame);
+  background: rgba(250, 93, 0, 0.08);
 }
 
 .footer__copy {
   font-size: 13px;
-  color: var(--color-smoke);
+  color: var(--color-warm-stone);
   line-height: 1.6;
 }
 
