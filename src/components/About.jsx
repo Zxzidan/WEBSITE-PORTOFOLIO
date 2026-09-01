@@ -73,7 +73,7 @@ export default function About() {
                 Let's Connect
               </a>
               <a
-                href="https://github.com/dandiplz"
+                href="https://github.com/Zxzidan"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-ghost"

@@ -77,6 +77,39 @@
   background: rgba(250, 93, 0, 0.08);
 }
 
+.footer__social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+
+.footer__social-link {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--color-bone);
+  background: var(--card-bg-glass);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-warm-stone);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.footer__social-link:hover {
+  border-color: var(--color-harvest-flame);
+  color: var(--color-harvest-flame);
+  background: rgba(250, 93, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.footer__social-link:active {
+  transform: scale(0.95);
+}
+
 .footer__back-to-top {
   display: inline-flex;
   align-items: center;

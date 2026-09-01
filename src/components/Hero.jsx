@@ -25,17 +25,23 @@ export default function Hero() {
         {/* Left: Text content */}
         <div className="hero__content">
           <div className="hero__eyebrow">
-            <span className="tag tag--flame">Available for Work</span>
+            <span className="tag tag--flame">
+              <span className="pulse-dot" style={{ width: '6px', height: '6px', marginRight: '6px' }} />
+              Available for Work
+            </span>
           </div>
 
           <h1 className="hero__headline">
-            Building <em className="hero__headline-serif">Digital</em>
-            <br />Solutions That Matter
+            <span className="hero__headline-name">
+              Dandi <em className="hero__headline-serif">Azaidane</em>
+            </span>
+            <span className="hero__headline-role">
+              Full-Stack Developer &amp; Informatics Student
+            </span>
           </h1>
 
           <p className="hero__subtitle">
-            Full-Stack Developer &amp; Informatics student at UPN "Veteran" Jawa Timur,
-            crafting secure web experiences with intuitive UI/UX, based in Surabaya.
+            Mahasiswa Informatika di UPN "Veteran" Jawa Timur dan Full-Stack Developer yang berfokus pada pengembangan aplikasi web modern, kecerdasan buatan (AI), serta solusi digital yang aman dan intuitif.
           </p>
 
           <div className="hero__actions">
