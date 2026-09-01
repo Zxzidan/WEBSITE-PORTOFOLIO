@@ -85,7 +85,7 @@ export default function Skills() {
                 </div>
                 <div>
                   <p className="skills__cert-name">{cert.name}</p>
-                  <p className="skills__cert-issuer">{cert.issuer} · {cert.year}</p>
+                  <p className="skills__cert-issuer">{cert.issuer} · <span className="tabular-nums">{cert.year}</span></p>
                 </div>
               </div>
             ))}

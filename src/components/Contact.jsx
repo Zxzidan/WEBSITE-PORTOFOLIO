@@ -40,6 +40,7 @@ const FORM_INIT = { name: '', email: '', message: '' }
 export default function Contact() {
   const [form, setForm] = useState(FORM_INIT)
   const [status, setStatus] = useState('idle') // idle | submitting | success | error
+  const [copied, setCopied] = useState(false)
 
   const handleChange = (e) => {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
@@ -55,15 +56,31 @@ export default function Contact() {
     setTimeout(() => setStatus('idle'), 4000)
   }
 
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText('dandi.azaidane@gmail.com')
+    setCopied(true)
+    setTimeout(() => setCopied(false), 3000)
+  }
+
   return (
     <section id="contact" className="section contact">
+      {/* Toast notification */}
+      {copied && (
+        <div className="toast" role="status" aria-live="polite">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+          <span>Email disalin ke clipboard! (dandi.azaidane@gmail.com)</span>
+        </div>
+      )}
+
       <div className="container">
         <div className="section-header reveal">
           <p className="eyebrow">Let's Talk</p>
           <h2 className="section-title">Get in Touch</h2>
           <p className="section-subtitle">
             Tertarik untuk berkolaborasi atau sekadar ingin terhubung? Saya selalu terbuka 
-            untuk diskusi tentang proyek baru, peluang menarik, atau sekadar ngobrol soal teknologi.
+            untuk diskusi tentang proyek baru, peluang menarik, atau berdiskusi seputar teknologi.
           </p>
         </div>
 
@@ -86,24 +103,45 @@ export default function Contact() {
                 <p className="contact__social-label">Find me on</p>
                 <div className="contact__social-links">
                   {SOCIAL_LINKS.map(link => (
-                    <a
-                      key={link.id}
-                      href={link.href}
-                      target={link.id !== 'email' ? '_blank' : undefined}
-                      rel="noopener noreferrer"
-                      className="contact__social-btn"
-                      aria-label={link.label}
-                      id={`contact-social-${link.id}`}
-                    >
-                      {link.icon}
-                      <span>{link.label}</span>
-                    </a>
+                    <div key={link.id} className="contact__social-row">
+                      <a
+                        href={link.href}
+                        target={link.id !== 'email' ? '_blank' : undefined}
+                        rel="noopener noreferrer"
+                        className="contact__social-btn"
+                        aria-label={link.label}
+                        id={`contact-social-${link.id}`}
+                      >
+                        {link.icon}
+                        <span>{link.label}</span>
+                      </a>
+                      {link.id === 'email' && (
+                        <button
+                          type="button"
+                          onClick={handleCopyEmail}
+                          className="contact__copy-btn"
+                          title="Salin alamat email"
+                          aria-label="Salin alamat email"
+                        >
+                          {copied ? (
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M20 6L9 17l-5-5"/>
+                            </svg>
+                          ) : (
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                            </svg>
+                          )}
+                        </button>
+                      )}
+                    </div>
                   ))}
                 </div>
               </div>
 
               <div className="contact__availability">
-                <span className="contact__availability-dot" aria-hidden="true" />
+                <span className="pulse-dot" style={{ width: '8px', height: '8px' }} aria-hidden="true" />
                 <span>Available for new opportunities</span>
               </div>
             </div>

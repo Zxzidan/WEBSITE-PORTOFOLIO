@@ -6,7 +6,7 @@ const EXPERIENCES = [
     role: 'Staff E-Government Division',
     company: 'Dinas Komunikasi dan Informatika Provinsi Jawa Timur',
     location: 'Surabaya, Jawa Timur',
-    period: 'Agustus 2026 — Sekarang',
+    period: 'Agustus 2026 – Sekarang',
     type: 'Full-Time',
     current: true,
     description:
@@ -22,7 +22,7 @@ const EXPERIENCES = [
     role: 'Full-Stack Web Developer',
     company: 'DBS Foundation Coding Camp',
     location: 'Remote / Indonesia',
-    period: 'Februari — Juni 2026',
+    period: 'Februari – Juni 2026',
     type: 'Bootcamp',
     current: false,
     description:
@@ -60,8 +60,8 @@ export default function Experience() {
           <p className="eyebrow">Career Journey</p>
           <h2 className="section-title">Experience</h2>
           <p className="section-subtitle">
-            From intensive coding bootcamps to government digital transformation — every step 
-            has sharpened my craft.
+            Dari bootcamp coding intensif hingga transformasi digital pemerintahan: setiap langkah 
+            mengasah keahlian dan cara pandang rekayasa saya.
           </p>
         </div>
 
@@ -80,9 +80,14 @@ export default function Experience() {
                   <div className="experience__header-left">
                     <div className="experience__meta">
                       <span className={`tag ${exp.current ? 'tag--flame' : 'tag--neutral'}`}>
-                        {exp.current ? '● Active' : exp.type}
+                        {exp.current ? (
+                          <>
+                            <span className="pulse-dot" style={{ width: '6px', height: '6px', marginRight: '6px' }} />
+                            Active Role
+                          </>
+                        ) : exp.type}
                       </span>
-                      <span className="experience__period">{exp.period}</span>
+                      <span className="experience__period tabular-nums">{exp.period}</span>
                     </div>
                     <h3 className="experience__role">{exp.role}</h3>
                     <p className="experience__company">{exp.company}</p>

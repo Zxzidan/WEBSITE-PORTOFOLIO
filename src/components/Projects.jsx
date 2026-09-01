@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import './Projects.css'
 
 const PROJECTS = [
@@ -5,9 +6,10 @@ const PROJECTS = [
     id: 'resik',
     title: 'RESIK',
     subtitle: 'AI-Powered Plastic Waste Management App',
-    period: 'Juli — Agustus 2026',
+    period: 'Juli – Agustus 2026',
+    category: 'mobile-ai',
     description:
-      'An AI-powered mobile application that bridges household waste sorting with the circular economy. Features an integrated Computer Vision model that detects and classifies plastic types in real time — transforming waste disposal into a seamless, rewarding process where users can monetize sorted plastic waste directly from their smartphones.',
+      'An AI-powered mobile application that bridges household waste sorting with the circular economy. Features an integrated Computer Vision model that detects and classifies plastic types in real time, transforming waste disposal into a rewarding process where users can monetize sorted plastic waste directly from their smartphones.',
     tags: ['Mobile App', 'Computer Vision', 'AI/ML', 'UI/UX Design', 'Circular Economy'],
     type: 'Mobile Application',
     linkLabel: 'View Figma Design',
@@ -24,7 +26,8 @@ const PROJECTS = [
     id: 'cafepos',
     title: 'CafePOS',
     subtitle: 'Point of Sale Application',
-    period: 'Mei — Juni 2026',
+    period: 'Mei – Juni 2026',
+    category: 'desktop',
     description:
       'A full-featured POS application built with C++, Qt Framework, and MySQL for café daily operations. Includes user authentication, menu management, order processing, payment transactions, receipt generation, sales reporting, and real-time data visualization through interactive charts.',
     tags: ['C++', 'Qt Framework', 'MySQL', 'Desktop App', 'Data Visualization'],
@@ -43,7 +46,8 @@ const PROJECTS = [
     id: 'finova-ai',
     title: 'Finova AI',
     subtitle: 'Personal Finance Management Platform',
-    period: 'April — Juni 2026',
+    period: 'April – Juni 2026',
+    category: 'web',
     description:
       'A personal finance management web platform that helps users track income and expenses efficiently. Features a Saving Goals module for financial target setting with progress monitoring, user-centered design, and real-time data management. Built as the capstone project during the DBS Foundation Coding Camp.',
     tags: ['React', 'Node.js', 'Full-Stack', 'Fintech', 'REST API'],
@@ -60,11 +64,12 @@ const PROJECTS = [
   },
   {
     id: 'lika',
-    title: 'LIKA — Agro Wisata Marketplace',
+    title: 'LIKA · Agro Wisata Marketplace',
     subtitle: 'MSME Digital Marketplace App',
-    period: 'Februari — Juni 2026',
+    period: 'Februari – Juni 2026',
+    category: 'mobile-ai',
     description:
-      'A digital marketplace designed for Kusuma Agro Wisata MSMEs in Bumiaji Village, Batu City. Integrates a complete e-commerce ecosystem — digital product catalogs, online payments, inventory management, and reporting — to expand market reach nationwide. Enhanced with nutritional insights and gamification to support smart agritourism.',
+      'A digital marketplace designed for Kusuma Agro Wisata MSMEs in Bumiaji Village, Batu City. Integrates a complete e-commerce ecosystem (digital product catalogs, online payments, inventory management, and reporting) to expand market reach nationwide. Enhanced with nutritional insights and gamification to support smart agritourism.',
     tags: ['UI/UX Design', 'E-Commerce', 'Figma', 'Mobile Design', 'Smart Tourism'],
     type: 'UI/UX Design',
     linkLabel: 'View Figma Design',
@@ -81,7 +86,8 @@ const PROJECTS = [
     id: 'kopi-kalcer',
     title: 'Kopi Kalcer Website',
     subtitle: 'Café Company Profile & Online Ordering',
-    period: 'Maret — April 2026',
+    period: 'Maret – April 2026',
+    category: 'web',
     description:
       'A digital platform for a café offering Indonesian coffee and food products. Showcases menu information, café profile, and an integrated online ordering feature for customers. Built to improve customer experience through a clean user interface and user-focused web design.',
     tags: ['Web Development', 'UI Design', 'Online Ordering', 'Company Profile'],
@@ -96,6 +102,13 @@ const PROJECTS = [
       </svg>
     )
   }
+]
+
+const FILTER_CATEGORIES = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'web', label: 'Web Applications' },
+  { id: 'mobile-ai', label: 'Mobile & AI' },
+  { id: 'desktop', label: 'Desktop & Systems' },
 ]
 
 const LINK_ICONS = {
@@ -117,8 +130,14 @@ const LINK_ICONS = {
 }
 
 export default function Projects() {
-  const featured = PROJECTS.find(p => p.featured)
-  const rest = PROJECTS.filter(p => !p.featured)
+  const [activeFilter, setActiveFilter] = useState('all')
+
+  const filteredProjects = activeFilter === 'all'
+    ? PROJECTS
+    : PROJECTS.filter(p => p.category === activeFilter)
+
+  const featured = filteredProjects.find(p => p.featured)
+  const rest = filteredProjects.filter(p => !p.featured)
 
   return (
     <section id="projects" className="section projects">
@@ -127,9 +146,24 @@ export default function Projects() {
           <p className="eyebrow">My Work</p>
           <h2 className="section-title">Projects</h2>
           <p className="section-subtitle">
-            5 proyek nyata — dari aplikasi mobile bertenaga AI hingga sistem POS desktop 
+            5 proyek nyata: dari aplikasi mobile bertenaga AI hingga sistem POS desktop 
             dan web platform keuangan. Setiap proyek merepresentasikan tantangan dan pertumbuhan.
           </p>
+        </div>
+
+        {/* ── Category Filter Tabs ─────────────────────────── */}
+        <div className="projects__filter reveal" role="tablist" aria-label="Filter projects by category">
+          {FILTER_CATEGORIES.map(cat => (
+            <button
+              key={cat.id}
+              role="tab"
+              aria-selected={activeFilter === cat.id}
+              className={`projects__filter-btn${activeFilter === cat.id ? ' projects__filter-btn--active' : ''}`}
+              onClick={() => setActiveFilter(cat.id)}
+            >
+              {cat.label}
+            </button>
+          ))}
         </div>
 
         {/* ── Featured Project (RESIK) ──────────────────────── */}
@@ -138,7 +172,7 @@ export default function Projects() {
             <div className="projects__featured-content">
               <div className="projects__featured-meta">
                 <span className="tag tag--flame">⭐ Featured Project</span>
-                <span className="projects__year">{featured.period}</span>
+                <span className="projects__year tabular-nums">{featured.period}</span>
               </div>
               <div className="projects__featured-icon">{featured.icon}</div>
               <h3 className="projects__featured-title">{featured.title}</h3>
@@ -164,7 +198,7 @@ export default function Projects() {
               </a>
             </div>
 
-            {/* Featured visual — decorative mockup */}
+            {/* Featured visual: decorative mockup */}
             <div className="projects__featured-visual" aria-hidden="true">
               <div className="projects__resik-mockup">
                 <div className="projects__resik-phone">
@@ -181,17 +215,17 @@ export default function Projects() {
                       </div>
                       <div className="projects__resik-label">
                         <span className="projects__resik-tag">PET Plastic</span>
-                        <span className="projects__resik-conf">97.3% confidence</span>
+                        <span className="projects__resik-conf tabular-nums">97.3% confidence</span>
                       </div>
                     </div>
                     <div className="projects__resik-stats">
                       <div className="projects__resik-stat">
                         <span>🥤</span>
-                        <span>12 items</span>
+                        <span className="tabular-nums">12 items</span>
                       </div>
                       <div className="projects__resik-stat">
                         <span>💰</span>
-                        <span>Rp 24.500</span>
+                        <span className="tabular-nums">Rp 24.500</span>
                       </div>
                     </div>
                   </div>
@@ -201,7 +235,7 @@ export default function Projects() {
           </div>
         )}
 
-        {/* ── Other 4 Projects ──────────────────────────────── */}
+        {/* ── Project Cards Grid ────────────────────────────── */}
         <div className="projects__grid-4 reveal">
           {rest.map((project) => (
             <article key={project.id} className="projects__card card">
@@ -209,7 +243,7 @@ export default function Projects() {
                 <div className="projects__card-icon">{project.icon}</div>
                 <div className="projects__card-meta">
                   <span className="tag tag--neutral">{project.type}</span>
-                  <span className="projects__year">{project.period}</span>
+                  <span className="projects__year tabular-nums">{project.period}</span>
                 </div>
               </div>
               <h3 className="projects__card-title">{project.title}</h3>

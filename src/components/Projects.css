@@ -3,6 +3,43 @@
   background: transparent;
 }
 
+/* ── Category Filter Tabs ────────────────────────────────── */
+.projects__filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: var(--spacing-40);
+  flex-wrap: wrap;
+}
+
+.projects__filter-btn {
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--radius-tags);
+  color: var(--color-warm-stone);
+  background: var(--card-bg-glass);
+  border: 1px solid var(--color-bone);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  user-select: none;
+}
+
+.projects__filter-btn:hover {
+  color: var(--color-ink-black);
+  border-color: var(--color-harvest-flame);
+  background: rgba(255, 119, 40, 0.08);
+}
+
+.projects__filter-btn--active {
+  background: var(--color-harvest-flame);
+  color: #ffffff;
+  border-color: var(--color-harvest-flame);
+  font-weight: 600;
+  box-shadow: 0 2px 12px rgba(255, 119, 40, 0.35);
+}
+
 /* ── Featured Card (RESIK) ───────────────────────────────── */
 .projects__featured {
   display: grid;
@@ -353,6 +390,10 @@
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.projects__card .projects__link {
+  margin-top: auto;
 }
 
 /* ── Responsive ─────────────────────────────────────────── */

@@ -56,6 +56,13 @@
   gap: 8px;
 }
 
+.contact__social-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
 .contact__social-btn {
   display: flex;
   align-items: center;
@@ -70,13 +77,41 @@
   font-weight: 500;
   transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.15s;
   text-decoration: none;
+  flex: 1;
 }
 
 .contact__social-btn:hover {
   border-color: var(--color-harvest-flame);
   color: var(--color-harvest-flame);
   background: rgba(250, 93, 0, 0.08);
-  transform: translateX(4px);
+  transform: translateX(3px);
+}
+
+.contact__copy-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--color-bone);
+  background: var(--card-bg-glass);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-warm-stone);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.15s;
+  flex-shrink: 0;
+}
+
+.contact__copy-btn:hover {
+  border-color: var(--color-harvest-flame);
+  color: var(--color-harvest-flame);
+  background: rgba(250, 93, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.contact__copy-btn:active {
+  transform: scale(0.95);
 }
 
 /* Availability */

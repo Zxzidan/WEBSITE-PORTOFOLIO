@@ -51,7 +51,7 @@ export default function About() {
               Crafting the Web,<br />One Line at a Time
             </h2>
             <p className="about__bio">
-              Saya adalah mahasiswa Informatika di UPN "Veteran" Jawa Timur, Surabaya — dengan 
+              Saya adalah mahasiswa Informatika di UPN "Veteran" Jawa Timur, Surabaya, dengan 
               semangat besar dalam pengembangan perangkat lunak, aplikasi mobile, kecerdasan buatan, 
               dan keamanan siber.
             </p>
@@ -63,7 +63,7 @@ export default function About() {
             </p>
 
             <div className="about__pills">
-              {['Surabaya, Jawa Timur', 'Open to Opportunities', 'Aug 2024 — Present'].map(item => (
+              {['Surabaya, Jawa Timur', 'Open to Opportunities', 'Aug 2024 – Present'].map(item => (
                 <span key={item} className="tag tag--neutral">{item}</span>
               ))}
             </div>

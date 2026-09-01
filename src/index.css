@@ -1,5 +1,5 @@
 /* ============================================================
-   DESIGN SYSTEM — Getharvest Style Reference
+   DESIGN SYSTEM: Getharvest Style Reference
    Golden hour workbench: warm cream canvas, white floating
    cards, and one vivid orange flame.
    ============================================================ */
@@ -93,7 +93,22 @@ html, body {
   letter-spacing: 0.015em;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-harvest-flame);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ── Layout ─────────────────────────────────────────────── */
@@ -117,7 +132,7 @@ html, body {
   font-size: var(--text-caption);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   color: var(--color-harvest-flame);
   margin-bottom: var(--spacing-16);
 }
@@ -128,7 +143,8 @@ html, body {
   font-weight: 600;
   color: var(--color-ink-black);
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .section-subtitle {
@@ -137,6 +153,7 @@ html, body {
   line-height: 1.6;
   max-width: 600px;
   margin: var(--spacing-16) auto 0;
+  text-wrap: pretty;
 }
 
 .section-header {
@@ -148,43 +165,56 @@ html, body {
 .btn-primary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--spacing-8);
   background: var(--color-harvest-flame);
   color: #ffffff;
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.015em;
-  padding: 12px 28px;
+  padding: 12px 26px;
   border-radius: var(--radius-buttons);
   box-shadow: var(--shadow-sm);
-  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  transition: background 0.2s ease, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+  user-select: none;
 }
 .btn-primary:hover {
-  background: #e05200;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(250,93,0,0.35);
+  background: #ff853c;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 119, 40, 0.38);
 }
-.btn-primary:active { transform: translateY(0); }
+.btn-primary:active {
+  transform: scale(0.98) translateY(1px);
+  box-shadow: 0 2px 8px rgba(255, 119, 40, 0.25);
+}
 
 /* ── Ghost Button ────────────────────────────────────────── */
 .btn-ghost {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--spacing-8);
   color: var(--color-ink-black);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: 0.015em;
   padding: 12px 24px;
   border-radius: var(--radius-buttons);
-  border: 1.5px solid var(--color-bone);
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  border: 1px solid var(--color-bone);
+  background: rgba(17, 21, 31, 0.4);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
 }
 .btn-ghost:hover {
   border-color: var(--color-harvest-flame);
   color: var(--color-harvest-flame);
-  background: rgba(250,93,0,0.04);
+  background: rgba(255, 119, 40, 0.08);
+  transform: translateY(-2px);
+}
+.btn-ghost:active {
+  transform: scale(0.98) translateY(1px);
 }
 
 /* ── Ghost Link ──────────────────────────────────────────── */
@@ -194,26 +224,62 @@ html, body {
   font-size: 15px;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  transition: gap 0.2s, opacity 0.2s;
+  gap: 6px;
+  transition: gap 0.2s, opacity 0.2s, color 0.2s;
 }
-.link-flame:hover { gap: 8px; opacity: 0.85; }
+.link-flame:hover {
+  gap: 10px;
+  opacity: 0.95;
+  color: #ff914d;
+}
 
-/* ── Feature Card ────────────────────────────────────────── */
+/* ── Feature Card with Cursor Spotlight ──────────────────── */
 .card {
+  position: relative;
   background: var(--card-bg-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: var(--card-border);
   border-radius: var(--radius-cards);
   padding: var(--spacing-32);
   box-shadow: var(--shadow-card);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease;
+  overflow: hidden;
 }
+
+/* Spotlight radial shine following cursor */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 119, 40, 0.12),
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
 .card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
-  border-color: rgba(250, 93, 0, 0.28);
+  border-color: rgba(255, 119, 40, 0.35);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* Keep card content above spotlight */
+.card > * {
+  position: relative;
+  z-index: 2;
 }
 
 .card--cream {
@@ -275,9 +341,67 @@ html, body {
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ── Toast Notification ─────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: rgba(17, 21, 31, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 119, 40, 0.45);
+  color: var(--color-ink-black);
+  padding: 12px 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 24px rgba(255, 119, 40, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 9999;
+  animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.toast svg {
+  color: var(--color-harvest-flame);
+  flex-shrink: 0;
+}
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Scroll Progress Bar ────────────────────────────────── */
+.scroll-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--color-harvest-flame), #ff9d5c);
+  box-shadow: 0 0 10px rgba(255, 119, 40, 0.7);
+  z-index: 100;
+  pointer-events: none;
+  transition: width 0.05s linear;
+}
+
+/* ── Active Status Pulse Dot ────────────────────────────── */
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 0 rgba(255, 119, 40, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(255, 119, 40, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 119, 40, 0); }
+}
+.pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-harvest-flame);
+  animation: pulseGlow 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
 }

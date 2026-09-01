@@ -8,7 +8,7 @@ const EDUCATION = [
     degree: 'S1 Informatika',
     school: 'UPN "Veteran" Jawa Timur',
     location: 'Surabaya, Jawa Timur',
-    period: 'Agustus 2024 — Sekarang',
+    period: 'Agustus 2024 – Sekarang',
     current: true,
     focus: ['Software Development', 'Artificial Intelligence', 'Cybersecurity', 'Mobile Development', 'Web Engineering'],
     logo: logoUpn,
@@ -16,10 +16,10 @@ const EDUCATION = [
   },
   {
     id: 'sma',
-    degree: 'SMA — Jurusan IPA',
+    degree: 'SMA · Jurusan IPA',
     school: 'SMA Kemala Bhayangkari 1 Surabaya',
     location: 'Surabaya, Jawa Timur',
-    period: '2021 — 2024',
+    period: '2021 – 2024',
     current: false,
     focus: ['Matematika', 'Fisika', 'Kimia', 'Biologi', 'Ilmu Pengetahuan Alam'],
     logo: logoBhy,
@@ -35,7 +35,7 @@ export default function Education() {
           <p className="eyebrow">Academic Background</p>
           <h2 className="section-title">Education</h2>
           <p className="section-subtitle">
-            Foundational academic training that drives my passion for technology and problem-solving.
+            Fondasi akademis yang mendorong dedikasi saya dalam rekayasa perangkat lunak dan komputasi.
           </p>
         </div>
 
@@ -52,7 +52,7 @@ export default function Education() {
                 </div>
                 <div>
                   {edu.current && <span className="tag tag--flame" style={{ marginBottom: '8px', display: 'inline-flex' }}>Currently Enrolled</span>}
-                  <p className="education__period">{edu.period}</p>
+                  <p className="education__period tabular-nums">{edu.period}</p>
                 </div>
               </div>
 

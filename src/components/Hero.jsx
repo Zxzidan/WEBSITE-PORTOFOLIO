@@ -35,7 +35,7 @@ export default function Hero() {
 
           <p className="hero__subtitle">
             Full-Stack Developer &amp; Informatics student at UPN "Veteran" Jawa Timur,
-            crafting secure web experiences with intuitive UI/UX — based in Surabaya.
+            crafting secure web experiences with intuitive UI/UX, based in Surabaya.
           </p>
 
           <div className="hero__actions">
@@ -53,17 +53,17 @@ export default function Hero() {
           {/* Stats row */}
           <div className="hero__stats">
             <div className="hero__stat">
-              <span className="hero__stat-num">2+</span>
+              <span className="hero__stat-num tabular-nums">2+</span>
               <span className="hero__stat-label">Years Learning</span>
             </div>
             <div className="hero__stat-divider" />
             <div className="hero__stat">
-              <span className="hero__stat-num">5+</span>
+              <span className="hero__stat-num tabular-nums">5+</span>
               <span className="hero__stat-label">Projects Built</span>
             </div>
             <div className="hero__stat-divider" />
             <div className="hero__stat">
-              <span className="hero__stat-num">4+</span>
+              <span className="hero__stat-num tabular-nums">4+</span>
               <span className="hero__stat-label">Research Papers</span>
             </div>
           </div>
@@ -78,7 +78,7 @@ export default function Hero() {
           <div className="hero__photo-card">
             <img
               src={profilePhoto}
-              alt="Dandi Azaidane — Full-Stack Developer"
+              alt="Dandi Azaidane · Full-Stack Developer"
               className="hero__photo"
               loading="eager"
             />
@@ -91,7 +91,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Floating badge — Location */}
+          {/* Floating badge: Location */}
           <div className="hero__badge hero__badge--1">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#fa5d00"/>
@@ -99,7 +99,7 @@ export default function Hero() {
             <span>Surabaya, Indonesia</span>
           </div>
 
-          {/* Floating badge — University */}
+          {/* Floating badge: University */}
           <div className="hero__badge hero__badge--2">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z" fill="#fa5d00"/>
@@ -107,7 +107,7 @@ export default function Hero() {
             <span>UPN Veteran Jatim</span>
           </div>
 
-          {/* Floating badge — AWS Certified */}
+          {/* Floating badge: AWS Certified */}
           <div className="hero__badge hero__badge--3">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#fa5d00"/>
@@ -115,9 +115,9 @@ export default function Hero() {
             <span>AWS Certified</span>
           </div>
 
-          {/* Floating badge — Open to Work */}
+          {/* Floating badge: Open to Work */}
           <div className="hero__badge hero__badge--4">
-            <span className="hero__badge-dot" aria-hidden="true" />
+            <span className="pulse-dot" aria-hidden="true" style={{ width: '8px', height: '8px' }} />
             <span>Open to Work</span>
           </div>
         </div>

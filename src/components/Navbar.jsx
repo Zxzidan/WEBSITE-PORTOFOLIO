@@ -11,11 +11,18 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
+  const [scrollProgress, setScrollProgress] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20)
+      const winScroll = document.documentElement.scrollTop
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight
+      const scrolledPct = height > 0 ? (winScroll / height) * 100 : 0
+      setScrollProgress(scrolledPct)
+    }
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
@@ -36,9 +43,12 @@ export default function Navbar() {
 
   return (
     <header className={`navbar${scrolled ? ' navbar--scrolled' : ''}`} role="banner">
+      {/* Dynamic reading scroll progress bar */}
+      <div className="scroll-progress-bar" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
+
       <div className="container navbar__inner">
         {/* Logo */}
-        <a href="#hero" className="navbar__logo" aria-label="Dandi Azaidane — home">
+        <a href="#hero" className="navbar__logo" aria-label="Dandi Azaidane · Home">
           <span className="navbar__logo-mark">DA</span>
           <span className="navbar__logo-name">Dandi Azaidane</span>
         </a>
