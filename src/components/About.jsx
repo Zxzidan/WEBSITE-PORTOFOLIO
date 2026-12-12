@@ -1,45 +1,83 @@
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+import activityAward from '../assets/activities/activity-award.jpg'
+import activityPitching from '../assets/activities/activity-pitching.jpg'
+import activityTeamHackathon from '../assets/activities/activity-team-hackathon.jpg'
+import activityUpnTeam from '../assets/activities/activity-upn-team.jpg'
 import './About.css'
 
-const HIGHLIGHTS = [
+const ACTIVITIES = [
   {
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="#fa5d00"/>
-      </svg>
-    ),
-    label: 'Full-Stack Developer',
-    desc: 'React, JavaScript, Node.js, and modern web frameworks'
+    id: 'award',
+    image: activityAward,
+    title: 'Environmental Digital Innovation Award',
+    subtitle: 'KOMDIGI × Garuda Spark explorAItion · Joss Green',
+    tag: 'Hackathon Award',
+    orientation: 'tall',
+    column: 'left',
+    objectPosition: 'center 22%',
   },
   {
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z" fill="#fa5d00"/>
-      </svg>
-    ),
-    label: 'Researcher & Author',
-    desc: 'Published academic papers in ML, NLP, and OS topics'
+    id: 'team',
+    image: activityTeamHackathon,
+    title: 'Tim explorAItion Mini Hackathon',
+    subtitle: 'Kolaborasi inovasi digital berbasis AI dalam 48 jam',
+    tag: 'Teamwork',
+    orientation: 'wide',
+    column: 'left',
+    objectPosition: 'center 25%',
   },
   {
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z" fill="#fa5d00"/>
-      </svg>
-    ),
-    label: 'Continuous Learner',
-    desc: 'AWS certified, always exploring cutting-edge tech'
+    id: 'pitching',
+    image: activityPitching,
+    title: 'Pitching & Demo Produk',
+    subtitle: 'Garuda Spark × UK Indonesia Tech Hub',
+    tag: 'Presentation',
+    orientation: 'wide',
+    column: 'right',
+    objectPosition: '64% 24%',
   },
   {
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" fill="#fa5d00"/>
-      </svg>
-    ),
-    label: 'Security-Minded',
-    desc: 'Building secure solutions with cybersecurity principles'
-  }
+    id: 'organization',
+    image: activityUpnTeam,
+    title: 'Kegiatan Organisasi & Kepanitiaan',
+    subtitle: 'UPN "Veteran" Jawa Timur',
+    tag: 'Campus Activity',
+    orientation: 'tall',
+    column: 'right',
+    objectPosition: 'center 46%',
+  },
 ]
 
 export default function About() {
+  const [lightboxIndex, setLightboxIndex] = useState(null)
+
+  useEffect(() => {
+    if (lightboxIndex === null) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxIndex(null)
+      if (e.key === 'ArrowRight') {
+        setLightboxIndex((prev) => (prev + 1) % ACTIVITIES.length)
+      }
+      if (e.key === 'ArrowLeft') {
+        setLightboxIndex((prev) => (prev - 1 + ACTIVITIES.length) % ACTIVITIES.length)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [lightboxIndex])
+
+  const leftPhotos = ACTIVITIES.map((item, idx) => ({ ...item, idx })).filter((item) => item.column === 'left')
+  const rightPhotos = ACTIVITIES.map((item, idx) => ({ ...item, idx })).filter((item) => item.column === 'right')
+  const activePhoto = lightboxIndex !== null ? ACTIVITIES[lightboxIndex] : null
+
   return (
     <section id="about" className="section about">
       <div className="container">
@@ -51,22 +89,16 @@ export default function About() {
               Crafting the Web,<br />One Line at a Time
             </h2>
             <p className="about__bio">
-              Saya adalah mahasiswa Informatika di UPN "Veteran" Jawa Timur, Surabaya, dengan 
-              semangat besar dalam pengembangan perangkat lunak, aplikasi mobile, kecerdasan buatan, 
+              Saya adalah mahasiswa Informatika di UPN "Veteran" Jawa Timur, Surabaya, dengan
+              semangat besar dalam pengembangan perangkat lunak, aplikasi mobile, kecerdasan buatan,
               dan keamanan siber.
             </p>
             <p className="about__bio">
-              Pengalaman saya mencakup pengembangan web full-stack bersama tim di DBS Foundation 
-              Coding Camp, bekerja di Diskominfo Jawa Timur divisi E-Government, hingga menulis buku 
-              akademik dan mempublikasikan penelitian ilmiah. Saya percaya bahwa teknologi terbaik 
+              Pengalaman saya mencakup pengembangan web full-stack bersama tim di DBS Foundation
+              Coding Camp, bekerja di Diskominfo Jawa Timur divisi E-Government, hingga menulis buku
+              akademik dan mempublikasikan penelitian ilmiah. Saya percaya bahwa teknologi terbaik
               adalah yang memecahkan masalah nyata dengan elegan.
             </p>
-
-            <div className="about__pills">
-              {['Surabaya, Jawa Timur', 'Open to Opportunities', 'Aug 2024 – Present'].map(item => (
-                <span key={item} className="tag tag--neutral">{item}</span>
-              ))}
-            </div>
 
             <div className="about__actions">
               <a href="#contact" className="btn-primary">
@@ -86,20 +118,132 @@ export default function About() {
             </div>
           </div>
 
-          {/* Right: Highlights grid */}
-          <div className="about__highlights reveal">
-            {HIGHLIGHTS.map((item, i) => (
-              <div key={i} className="about__highlight-card card">
-                <div className="about__highlight-icon">{item.icon}</div>
-                <div>
-                  <h3 className="about__highlight-label">{item.label}</h3>
-                  <p className="about__highlight-desc">{item.desc}</p>
-                </div>
-              </div>
-            ))}
+          {/* Right: Interlocking Activity Photo Gallery */}
+          <div className="about__gallery reveal" aria-label="Dokumentasi kegiatan">
+            <div className="about__gallery-col">
+              {leftPhotos.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`about__photo-card about__photo-card--${item.orientation}`}
+                  onClick={() => setLightboxIndex(item.idx)}
+                  aria-label={`Lihat foto ${item.title}`}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="about__photo-img"
+                    style={{ objectPosition: item.objectPosition }}
+                    loading="lazy"
+                  />
+                  <div className="about__photo-shade" aria-hidden="true" />
+                  <span className="about__photo-tag">{item.tag}</span>
+                  <div className="about__photo-caption">
+                    <span className="about__photo-title">{item.title}</span>
+                    <span className="about__photo-sub">{item.subtitle}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+
+            <div className="about__gallery-col">
+              {rightPhotos.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`about__photo-card about__photo-card--${item.orientation}`}
+                  onClick={() => setLightboxIndex(item.idx)}
+                  aria-label={`Lihat foto ${item.title}`}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="about__photo-img"
+                    style={{ objectPosition: item.objectPosition }}
+                    loading="lazy"
+                  />
+                  <div className="about__photo-shade" aria-hidden="true" />
+                  <span className="about__photo-tag">{item.tag}</span>
+                  <div className="about__photo-caption">
+                    <span className="about__photo-title">{item.title}</span>
+                    <span className="about__photo-sub">{item.subtitle}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
+
+      {/* Fullscreen Photo Lightbox */}
+      {activePhoto &&
+        createPortal(
+          <div
+            className="about-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activePhoto.title}
+            onClick={() => setLightboxIndex(null)}
+          >
+            <button
+              type="button"
+              className="about-lightbox__close"
+              aria-label="Tutup preview foto"
+              onClick={(e) => {
+                e.stopPropagation()
+                setLightboxIndex(null)
+              }}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+              </svg>
+              <span>Tutup</span>
+            </button>
+
+            <button
+              type="button"
+              className="about-lightbox__arrow about-lightbox__arrow--prev"
+              aria-label="Foto sebelumnya"
+              onClick={(e) => {
+                e.stopPropagation()
+                setLightboxIndex((lightboxIndex - 1 + ACTIVITIES.length) % ACTIVITIES.length)
+              }}
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+
+            <div className="about-lightbox__content" onClick={(e) => e.stopPropagation()}>
+              <img
+                src={activePhoto.image}
+                alt={activePhoto.title}
+                className="about-lightbox__img"
+              />
+              <div className="about-lightbox__caption">
+                <p className="about-lightbox__title">{activePhoto.title}</p>
+                <p className="about-lightbox__sub">
+                  {activePhoto.subtitle} ({lightboxIndex + 1}/{ACTIVITIES.length})
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="about-lightbox__arrow about-lightbox__arrow--next"
+              aria-label="Foto berikutnya"
+              onClick={(e) => {
+                e.stopPropagation()
+                setLightboxIndex((lightboxIndex + 1) % ACTIVITIES.length)
+              }}
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>,
+          document.body
+        )}
     </section>
   )
 }
