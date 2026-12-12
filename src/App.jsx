@@ -37,20 +37,29 @@ function App() {
     return () => observer.disconnect()
   }, [])
 
-  // Card cursor spotlight tracking (taste-skill micro-interaction)
+  // Card cursor spotlight tracking (skip while dragging carousels to keep 60fps)
   useEffect(() => {
+    let rafId = 0
     const handleMouseMove = (e) => {
+      if (e.buttons !== 0) return
       const card = e.target.closest('.card')
-      if (!card) return
-      const rect = card.getBoundingClientRect()
-      const x = e.clientX - rect.left
-      const y = e.clientY - rect.top
-      card.style.setProperty('--mouse-x', `${x}px`)
-      card.style.setProperty('--mouse-y', `${y}px`)
+      if (!card || card.classList.contains('projects__showcase')) return
+      if (rafId) return
+      const clientX = e.clientX
+      const clientY = e.clientY
+      rafId = requestAnimationFrame(() => {
+        rafId = 0
+        const rect = card.getBoundingClientRect()
+        card.style.setProperty('--mouse-x', `${clientX - rect.left}px`)
+        card.style.setProperty('--mouse-y', `${clientY - rect.top}px`)
+      })
     }
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true })
-    return () => window.removeEventListener('mousemove', handleMouseMove)
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId)
+      window.removeEventListener('mousemove', handleMouseMove)
+    }
   }, [])
 
   return (
