@@ -79,14 +79,6 @@ export default function Experience() {
                 <div className="experience__header">
                   <div className="experience__header-left">
                     <div className="experience__meta">
-                      <span className={`tag ${exp.current ? 'tag--flame' : 'tag--neutral'}`}>
-                        {exp.current ? (
-                          <>
-                            <span className="pulse-dot" style={{ width: '6px', height: '6px', marginRight: '6px' }} />
-                            Active Role
-                          </>
-                        ) : exp.type}
-                      </span>
                       <span className="experience__period tabular-nums">{exp.period}</span>
                     </div>
                     <h3 className="experience__role">{exp.role}</h3>

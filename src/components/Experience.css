@@ -44,12 +44,6 @@
 .experience__dot--current {
   background: var(--color-harvest-flame);
   box-shadow: 0 0 0 3px rgba(250, 93, 0, 0.25);
-  animation: pulse-dot 2s ease-in-out infinite;
-}
-
-@keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(250, 93, 0, 0.25); }
-  50% { box-shadow: 0 0 0 6px rgba(250, 93, 0, 0.10); }
 }
 
 .experience__line {
